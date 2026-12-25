@@ -23,12 +23,14 @@ jobs:
         install_runtime: false
         cache: true
         stripdown: true
-    - name: Compile
+    -     - name: Compile
       run: |
         cd paint
         ../base/make --compile
+        cp -r build/data build/x64/Release/data
     - name: Upload build
       uses: actions/upload-artifact@v4
       with:
         name: ArmorPaint-Windows
         path: paint/build/x64/Release/
+
