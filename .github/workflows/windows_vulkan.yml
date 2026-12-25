@@ -1,6 +1,7 @@
 name: Windows (Vulkan)
 
 on:
+ workflow_dispatch:
   push:
     branches:
     - main
@@ -26,3 +27,8 @@ jobs:
       run: |
         cd paint
         ../base/make --compile
+    - name: Upload build
+      uses: actions/upload-artifact@v4
+      with:
+        name: ArmorPaint-Windows
+        path: paint/build/x64/Release/
